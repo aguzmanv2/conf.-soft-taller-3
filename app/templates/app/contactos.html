@@ -1,0 +1,103 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRUD de Contactos</title>
+  <link rel="stylesheet" href="{% static 'app/css/contactos.css' %}">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Gestion de contactos</p>
+        <h1>CRUD con modal y diseno pastel</h1>
+        <p class="lead">Administra nombres, apellidos, telefono, edad y correo electronico desde una interfaz limpia y sencilla.</p>
+      </div>
+      <button class="primary-btn" id="openCreateModal" type="button">Nuevo contacto</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Listado de contactos</h2>
+        <span class="badge" id="totalCount">0 registros</span>
+      </div>
+
+      <div id="statusMessage" class="status-message" aria-live="polite"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombres</th>
+              <th>Apellidos</th>
+              <th>Telefono</th>
+              <th>Edad</th>
+              <th>Correo electronico</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="contactosTableBody">
+            <tr>
+              <td colspan="6" class="empty-state">Cargando contactos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Formulario</p>
+          <h2 id="modalTitle">Nuevo contacto</h2>
+        </div>
+        <button class="icon-btn" id="closeModal" type="button" aria-label="Cerrar modal">x</button>
+      </div>
+
+      <form id="contactoForm" class="form-grid">
+        {% csrf_token %}
+        <input type="hidden" id="contactoId">
+
+        <label>
+          <span>Nombres</span>
+          <input type="text" id="nombres" name="nombres" placeholder="Ana Maria" required>
+        </label>
+
+        <label>
+          <span>Apellidos</span>
+          <input type="text" id="apellidos" name="apellidos" placeholder="Perez Torres" required>
+        </label>
+
+        <label>
+          <span>Telefono</span>
+          <input type="tel" id="telefono" name="telefono" placeholder="0991234567" required>
+        </label>
+
+        <label>
+          <span>Edad</span>
+          <input type="number" id="edad" name="edad" min="1" max="120" placeholder="25" required>
+        </label>
+
+        <label class="full-width">
+          <span>Correo electronico</span>
+          <input type="email" id="correo_electronico" name="correo_electronico" placeholder="correo@ejemplo.com" required>
+        </label>
+
+        <div class="form-actions full-width">
+          <button type="button" class="secondary-btn" id="cancelModal">Cancelar</button>
+          <button type="submit" class="primary-btn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    window.CONTACTOS_API_URL = "{% url 'contactos-api' %}";
+  </script>
+  <script src="{% static 'app/js/contactos.js' %}"></script>
+</body>
+</html>

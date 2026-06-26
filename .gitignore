@@ -1,7 +1,14 @@
+.venv/
 venv/
+env/
+.env
 *.log
 *.pot
-*.pyc
-__pycache__
+*.py[cod]
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
 db.sqlite3
-media
+media/
+staticfiles/
